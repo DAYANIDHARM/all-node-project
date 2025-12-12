@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home</title>
+    <style>
+      body {
+        background-color: black;
+        color: red;
+      }
+      .title {
+        text-align: center;
+        margin: 40px 0px;
+        border: 1px solid rgb(255, 0, 0);
+        font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
+          "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+        color: red;
+        box-shadow: 7px 5px 10px red;
+      }
+      form {
+        font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
+          "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+          width: 380px;
+          padding: 0px 0px 0px 35px;
+      }
+      form .input1{
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+      }
+      form .input1 input{
+        box-shadow: 5px 5px 5px red;
+        background-color: rgb(0, 0, 0);
+        border: 1px solid rgb(255, 0, 0);
+        color: rgb(255, 0, 0);
+        padding: 5px 10px;
+        font-size: 18px;
+      }
+      form .input2{
+        display: flex;
+        justify-content: center;
+        margin-top: 20px;
+      }
+      form .input2 input{
+        padding: 8px 18px;
+        color: red;
+        font-size: 18px;
+        box-shadow: 5px 5px 5px red;
+        background-color: black;
+        border: 1px solid rgb(255, 0, 0);
+      }
+      input:focus {
+      outline: none;
+    }
+      table {
+        font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
+          "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+        box-shadow: 15px 15px 20px red;
+      }
+      th,
+      td {
+        padding: 10px;
+        background-color: rgba(238, 38, 38, 0.932);
+        color: black;
+      }
+      .center {
+        display: flex;
+        justify-content: center;
+      }
+    </style>
+  </head>
+  <body>
+    <h1 class="title">JSON CRUD</h1>
+    <br />
+
+    <form action="/inputdata">
+        <div class="input1">
+          <h2>Name :- </h2><input type="text" name="name" />
+        </div>
+        <div class="input1">
+          <h2>Surname :- </h2><input type="text" name="surname" />
+        </div>
+        <div class="input1">
+          <h2>Age :- </h2><input type="text" name="age" />
+        </div>
+        <div class="input2">
+            <input type="submit" name="" id="">
+        </div>
+    </form>
+    <br><br><br>
+    <div class="center">
+      <table border="1">
+        <tr>
+          <td>NO.</td>
+          <td>NAME</td>
+          <td>SURNAME</td>
+          <td>AGE</td>
+        </tr>
+        <% setData.map((i , index)=> {
+        %>
+        <tr>
+            <td>
+                <%= index + 1 %>
+            </td>
+            <td>
+                <%= i.name %>
+            </td>
+            <td>
+                <%= i.surname %>
+            </td>
+            <td>
+                <%= i.age %>
+            </td>
+        </tr>
+        <% }) %>
+      </table>
+    </div>
+  </body>
+</html>

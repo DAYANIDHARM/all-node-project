@@ -1,0 +1,244 @@
+<div class="form-container">
+
+  <div class="form-box">
+
+    <div class="form-head">USER FORM</div>
+
+    <form action="/createData" class="form-body">
+
+      <input type="text" hidden name="id"
+        value="<%= (editData) ? editData._id : '' %>">
+
+      <label>Name</label>
+      <input type="text" name="name"
+        value="<%= (editData) ? editData.name : '' %>" required>
+
+      <label>Age</label>
+      <input type="number" name="age"
+        value="<%= (editData) ? editData.age : '' %>" required>
+
+      <label>Hobby</label>
+      <input type="text" name="hobby"
+        value="<%= (editData) ? editData.hobby : '' %>" required>
+
+      <button type="submit" class="submit-btn">
+        <%= (editData) ? "Update" : "Submit" %>
+      </button>
+
+    </form>
+
+  </div>
+
+</div>
+
+
+
+
+<!-- <table border="1">
+    <tr>
+        <td>name</td>
+        <td>surname</td>
+    </tr>
+    <%
+        data.map((i , index) => {
+    %>
+            <tr>
+                <td><%= i.name %></td>
+                <td><%= i.surname %></td>
+            </tr>
+    <%
+        })
+    %>
+</table> -->
+
+<style>
+    .form-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin: 30px 0;
+}
+
+/* Colorful big box */
+.form-box {
+  width: 40%;
+  border-radius: 20px;
+  background: linear-gradient(90deg, #ff007f, #7f00ff);
+  padding: 30px;
+  color: white;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+/* Header text */
+.form-head {
+  text-align: center;
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 25px;
+  letter-spacing: 1px;
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+/* The form fields inside the colorful box */
+.form-body label {
+  display: block;
+  margin-top: 15px;
+  font-size: 16px;
+  color: white;
+  font-weight: 600;
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+.form-body input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 6px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  font-size: 16px;
+}
+
+/* Submit button */
+.submit-btn {
+  width: 100%;
+  background: #00bfff;
+  margin-top: 25px;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.submit-btn:hover {
+  background: #008cff;
+}
+
+
+  /* Main Container */
+.main {
+  width: 100%;
+  padding-bottom: 20px;
+  background: #f4f6ff;
+  border-radius: 12px;
+  padding-top: 10px;
+}
+
+/* Header */
+.head {
+  background: linear-gradient(90deg, #ff007f,#7f00ff);
+  color: white;
+  text-align: center;
+  padding: 15px 0;
+  font-size: 32px;
+  font-weight: bold;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  letter-spacing: 2px;
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+/* Body/Card Wrapper */
+.body {
+  width: 100%;
+  margin: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  justify-content: left;
+}
+
+.part1 {
+  width: 28%;
+  background: white;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+  transition: 0.3s;
+  font-size: 17px;
+  font-family: "Poppins", sans-serif;
+  border: none;
+}
+
+.part1:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+  background: linear-gradient(90deg, #ff007f,#7f00ff);
+  color: white;
+}
+
+.part1 div {
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.button {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
+}
+
+.delete button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.delete-btn {
+  background: #ff4f4f;
+  color: white;
+}
+.delete-btn:hover {
+  background: #d60000;
+}
+
+.update-btn {
+  background: #00bfff;
+  color: white;
+}
+.update-btn:hover {
+  background: #008ac2;
+}
+
+.delete button a {
+  color: white;
+  text-decoration: none;
+}
+
+</style>
+
+<div class="main">
+  <div class="head">CARD</div>
+  <div class="body">
+    <% data.map((i , index) => { %>
+
+    <div class="part1">
+  <div class="firstname">Name : <%= i.name %></div>
+  <div class="secondname">Age : <%= i.age %></div>
+  <div class="lastname">Hobby : <%= i.hobby %></div>
+
+  <div class="button">
+    <div class="delete">
+      <button class="delete-btn">
+        <a href="/deleteData/<%= i._id %>">Delete</a>
+      </button>
+    </div>
+
+    <div class="delete">
+      <button class="update-btn">
+        <a href="/editData/<%= i._id %>">Update</a>
+      </button>
+    </div>
+  </div>
+</div>
+
+    <% }) %>
+  </div>
+</div>

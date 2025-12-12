@@ -1,0 +1,109 @@
+<form action="/createData">
+  <input type="text" name="id" hidden id="" value="<%= (editData) ? editData.id
+  : "" %>"> FirstName = <input type="text" name="firstname" value="<%=
+  (editData) ? editData.firstname : "" %>" id="" /> <br /><br />
+  SecondName = <input type="text" name="secondname" value="<%= (editData) ?
+  editData.secondname : "" %>" id="" /> <br /><br />
+  LastName = <input type="text" name="lastname" value="<%= (editData) ?
+  editData.lastname : "" %>" id="" /> <br /><br />
+  Roll No. = <input type="int" name="rollno" value="<%= (editData) ?
+  editData.rollno : "" %>" id="" /> <br /><br />
+  Phone No. = <input type="int" name="phoneno" value="<%= (editData) ?
+  editData.phoneno : "" %>" id="" /> <br /><br />
+  BOD = <input type="date" name="bod" value="<%= (editData) ? editData.bod : ""
+  %>" id="" /> <br /><br />
+  Hobby = <input type="text" name="hobby" value="<%= (editData) ? editData.hobby
+  : "" %>" id="" /> <br /><br />
+  Description = <input type="text" name="description" value="<%= (editData) ?
+  editData.description : "" %>" id="" /> <br /><br />
+  submit = <input type="submit" name="" id="" />
+</form>
+
+<!-- <table border="1">
+    <tr>
+        <td>name</td>
+        <td>surname</td>
+    </tr>
+    <%
+        data.map((i , index) => {
+    %>
+            <tr>
+                <td><%= i.name %></td>
+                <td><%= i.surname %></td>
+            </tr>
+    <%
+        })
+    %>
+</table> -->
+
+<style>
+  .main {
+    border: 1px solid black;
+  }
+  .head {
+    border: 1px solid rgb(255, 255, 255);
+    background-color: black;
+    color: red;
+    text-align: center;
+    font-size: 30px;
+    font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
+      "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+  }
+  .body {
+    width: 98.3%;
+    padding-left: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    padding-bottom: 10px;
+    font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
+      "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+    background-color: black;
+    padding-top: 10px;
+  }
+  .part1 {
+    width: 30%;
+    margin-bottom: 10px;
+    border: 1px solid rgb(255, 255, 255);
+    background-color: gray;
+    color: white;
+    padding: 8px;
+  }
+  .button {
+    display: flex;
+    justify-content: space-around;
+  }
+  .delete {
+    margin: 5px 15px;
+  }
+  .delete a button {
+    padding: 10px 15px;
+  }
+</style>
+
+<div class="main">
+  <div class="head">CARD</div>
+  <div class="body">
+    <% data.map((i , index) => { %>
+
+    <div class="part1">
+      <div class="firstname">Firstname :- <%= i.firstname %></div>
+      <div class="secondname">Secondname :- <%= i.secondname %></div>
+      <div class="lastname">Lastname :- <%= i.lastname %></div>
+      <div class="rollNo">RollNo :- <%= i.rollno %></div>
+      <div class="phoneno">Phoneno :- <%= i.phoneno %></div>
+      <div class="bod">BOD :- <%= i.bod %></div>
+      <div class="hobby">Hobby :- <%= i.hobby %></div>
+      <div class="description">Description :- <%= i.description %></div>
+      <div class="button">
+        <div class="delete">
+          <a href="/deletedata/<%= i.id %>"><button>delete</button></a>
+        </div>
+        <div class="delete">
+          <a href="/editData/<%= i.id %>"><button>Edit</button></a>
+        </div>
+      </div>
+    </div>
+    <% }) %>
+  </div>
+</div>

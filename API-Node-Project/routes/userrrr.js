@@ -1,0 +1,22 @@
+var express = require('express');
+var router = express.Router();
+var controller = require("../controller/userrrr");
+const multer = require('multer')
+
+const storage = multer.diskStorage({
+    destination: function (req, file, cb) {
+        cb(null, './public/images/')
+    },
+    filename: function (req, file, cb) {
+        const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9)
+        cb(null, file.fieldname + '-' + uniqueSuffix)
+    }
+})
+
+const upload = multer({ storage: storage })
+
+router.get('/', controller.pageview);
+
+router.post('/createData', upload.single('profile') ,controller.createData);
+
+module.exports = router;

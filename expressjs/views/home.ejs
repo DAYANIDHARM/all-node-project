@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home</title>
+    <style>
+        body{
+            background-color: black;
+        }
+      h1 {
+        text-align: center;
+        margin: 40px 0px;
+        border: 1px solid rgb(255, 0, 0);
+        border-radius: 10px;
+        font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
+          "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+          color: red;
+          box-shadow: 7px 5px 10px red;
+      }
+      table {
+        font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
+          "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+          box-shadow: 15px 15px 20px red;
+      }
+      th,
+      td {
+        padding: 10px;
+        background-color: red;
+      }
+      .center{
+        display: flex;
+        justify-content: center;
+      }
+    </style>
+  </head>
+  <body>
+
+    <%
+      function Total(i) {
+        var total = (i.s1) + (i.s2) + (i.s3);
+        return total
+    }
+    
+    function Percentage(i) {
+        var total = (i.s1) + (i.s2) + (i.s3);
+        var percentage = total / 3;
+        return percentage;
+    }
+
+    function Max(i) {
+        var max = Math.max((i.s1), (i.s2), (i.s3))
+        return max;
+    }
+
+    function Min(i) {
+        var min = Math.min((i.s1), (i.s2), (i.s3))
+        return min;
+    }
+    %>
+
+    <h1><%=title %></h1>
+    <br />
+    <div class="center">
+        <table border="1">
+      <tr>
+        <td>NAME</td>
+        <td>S1</td>
+        <td>S2</td>
+        <td>S3</td>
+        <td>TOTAL</td>
+        <td>PERCENTAGE</td>
+        <td>MAX</td>
+        <td>MIN</td>
+      </tr>
+      <% recordOfStudent.map((i , index) => { %>
+      <tr>
+        <td><%=i.name %></td>
+        <td><%=i.s1%></td>
+        <td><%=i.s2 %></td>
+        <td><%=i.s3 %></td>
+        <td><%=Total(i) %></td>
+        <td><%=Percentage(i) %>%</td>
+        <td><%=Max(i) %></td>
+        <td><%=Min(i) %></td>
+      </tr>
+      <% }) %>
+    </table>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Animated Login Page</title>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+  }
+
+  body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #6e00ff, #bb00ff);
+    overflow: hidden;
+  }
+
+  /* Floating Circles Background Animation */
+  .circle {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.12);
+    animation: float 8s infinite ease-in-out;
+  }
+
+  .circle:nth-child(1){ width: 120px; height: 120px; top: 10%; left: 15%; }
+  .circle:nth-child(2){ width: 200px; height: 200px; bottom: 10%; right: 20%; animation-delay: 2s; }
+  .circle:nth-child(3){ width: 80px; height: 80px; bottom: 20%; left: 5%; animation-delay: 4s; }
+
+  @keyframes float {
+    0% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-30px) scale(1.1); }
+    100% { transform: translateY(0) scale(1); }
+  }
+
+  /* Login Card */
+  .login-box {
+    width: 380px;
+    padding: 40px;
+    background: rgba(255,255,255,0.15);
+    box-shadow: 0 0 25px rgba(255,255,255,0.3);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    animation: slidein 1s ease-out;
+  }
+
+  @keyframes slidein {
+    from { opacity: 0; transform: translateY(50px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .login-box h2 {
+    text-align: center;
+    color: white;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+  }
+
+  .login-box input {
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    background: rgba(255,255,255,0.25);
+    color: white;
+    font-size: 16px;
+    transition: 0.3s;
+  }
+
+  .login-box input:focus {
+    box-shadow: 0 0 10px #ff92ff;
+    transform: scale(1.03);
+  }
+
+  .login-box ::placeholder {
+    color: #ffeaff;
+  }
+
+  /* Submit Button */
+  .login-box button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    background: linear-gradient(45deg, #ff00d4, #ff4fff);
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.4s;
+  }
+
+  .login-box button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 15px #ff4fff;
+  }
+
+  /* Create Account Text */
+  .create-account {
+    text-align: center;
+    margin-top: 18px;
+  }
+
+  .create-account a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+  }
+
+  .create-account a:hover {
+    text-shadow: 0 0 10px white;
+    color: cyan;
+  }
+
+  /* Error Box */
+.error-box {
+  position: absolute;
+  top: 40px;
+  background: rgba(255, 0, 128, 0.25);
+  padding: 12px 25px;
+  color: white;
+  font-weight: 600;
+  border-radius: 12px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 0 12px rgba(255,255,255,0.35);
+  animation: slideDown 0.8s ease-out, fadeOut 1s ease-out 5s forwards;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-25px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Auto fade out after 5 seconds */
+@keyframes fadeOut {
+  to { opacity: 0; transform: translateY(-20px); }
+}
+
+</style>
+</head>
+
+<body>
+<% if (error) { %>
+  <div class="error-box">
+      <%= error %>
+  </div>
+<% } %>
+  <!-- Floating Background Bubbles -->
+  <div class="circle"></div>
+  <div class="circle"></div>
+  <div class="circle"></div>
+
+  <!-- Login Box -->
+  <div class="login-box">
+    <h2>Login</h2>
+
+    <form action="/loginUser" method="post">
+      
+      <input type="text" name="username" placeholder="Enter Username" required />
+      <input type="password" name="password" placeholder="Enter Password" required />
+
+      <button type="submit">Login</button>
+    </form>
+
+    <div class="create-account">
+      <a href="/signUp">Create New Account</a>
+    </div>
+
+  </div>
+
+</body>
+</html>
