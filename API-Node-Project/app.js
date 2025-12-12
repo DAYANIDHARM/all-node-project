@@ -28,7 +28,6 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.use('/', userrrrRouter);
 app.use('/student', studentRouter);
 app.use('/mark', markRouter);
-// app.use('/createData', userrrrRouter);
 app.use('/index', indexRouter);
 app.use('/users', usersRouter);
 
