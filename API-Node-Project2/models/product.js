@@ -1,6 +1,7 @@
 const mongoose = require('mongoose')
 
-const productSchema = mongoose.Schema({
+const ProductSchema = mongoose.Schema({
+    Category_Name : String,
     Product_SKU_Id : String,
     Product_Name : String,
     Product_Description : String,
@@ -9,6 +10,7 @@ const productSchema = mongoose.Schema({
     Product_Color : String,
     Product_Size : String,
     Product_Stock : Number,
+    Product_Qty : Number,
 
     Product_Dimensions: {
         Length: Number,
@@ -25,11 +27,10 @@ const productSchema = mongoose.Schema({
         Not_Covered_In_Warranty : String
     },
     
-    Product_Review : String,
     Product_Manufacturer : String,
     Product_Packer : String,
     Product_Importer : String,
     Product_CountryOfOrigin : String
 })
 
-module.exports = mongoose.model('product', productSchema)
+module.exports = mongoose.model('product', ProductSchema)

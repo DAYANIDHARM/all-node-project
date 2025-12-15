@@ -1,6 +1,8 @@
 const mongoose = require('mongoose')
 
-const orderSchema = mongoose.Schema({
+const OrderSchema = mongoose.Schema({
+    Product_Name : String,
+    Product_SKU_Id : String,
     Customer_Name : String,
     Customer_Address : {
         House_No : String,
@@ -12,7 +14,8 @@ const orderSchema = mongoose.Schema({
         Pincode_No : Number
     },
     Customer_Mo_Number : Number,
-    Order_Qty : Number
+    Order_Qty : Number,
+    Payment_Method : String
 })
 
-module.exports = mongoose.model('order', orderSchema)
+module.exports = mongoose.model('order', OrderSchema)

@@ -1,7 +1,7 @@
 const mongoose = require('mongoose')
 
-const categorySchema = mongoose.Schema({
-    category_name : String
+const CategorySchema = mongoose.Schema({
+    Category_Name : String
 })
 
-module.exports = mongoose.model('category', categorySchema)
+module.exports = mongoose.model('category', CategorySchema)
